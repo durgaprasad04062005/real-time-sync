@@ -1,0 +1,232 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f0f2f5;
+    padding: 20px;
+}
+
+.container {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+h1 {
+    color: #1a73e8;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+/* User Section */
+.user-section {
+    background: white;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+#userName {
+    padding: 8px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    width: 200px;
+}
+
+.connection-status {
+    padding: 5px 10px;
+    border-radius: 4px;
+    font-size: 14px;
+}
+
+.connection-status.connected {
+    background: #d4edda;
+    color: #155724;
+}
+
+.connection-status.disconnected {
+    background: #f8d7da;
+    color: #721c24;
+}
+
+/* Add Task Form */
+.add-task {
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.add-task h2 {
+    color: #333;
+    margin-bottom: 15px;
+    font-size: 18px;
+}
+
+#taskForm {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+#taskForm input,
+#taskForm textarea {
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 14px;
+}
+
+#taskForm button {
+    background: #1a73e8;
+    color: white;
+    padding: 10px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+#taskForm button:hover {
+    background: #1557b0;
+}
+
+/* Tasks Section */
+.tasks-section {
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.tasks-section h2 {
+    color: #333;
+    margin-bottom: 15px;
+    font-size: 18px;
+}
+
+.tasks-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.task-card {
+    background: #f8f9fa;
+    padding: 15px;
+    border-radius: 6px;
+    border-left: 4px solid #1a73e8;
+    display: flex;
+    justify-content: space-between;
+    align-items: start;
+}
+
+.task-card.completed {
+    border-left-color: #28a745;
+    opacity: 0.8;
+}
+
+.task-card.in-progress {
+    border-left-color: #ffc107;
+}
+
+.task-content {
+    flex: 1;
+}
+
+.task-title {
+    font-weight: bold;
+    margin-bottom: 5px;
+    color: #333;
+}
+
+.task-desc {
+    color: #666;
+    font-size: 14px;
+    margin-bottom: 5px;
+}
+
+.task-meta {
+    display: flex;
+    gap: 15px;
+    font-size: 12px;
+    color: #999;
+}
+
+.task-actions {
+    display: flex;
+    gap: 5px;
+}
+
+.task-actions button {
+    padding: 5px 10px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+.status-btn {
+    background: #e9ecef;
+    color: #495057;
+}
+
+.status-btn:hover {
+    background: #dee2e6;
+}
+
+.delete-btn {
+    background: #dc3545;
+    color: white;
+}
+
+.delete-btn:hover {
+    background: #c82333;
+}
+
+/* Activity Log */
+.activity-log {
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.activity-log h3 {
+    color: #333;
+    margin-bottom: 15px;
+    font-size: 16px;
+}
+
+#activityList {
+    max-height: 200px;
+    overflow-y: auto;
+    font-size: 14px;
+}
+
+.activity-item {
+    padding: 8px;
+    border-bottom: 1px solid #eee;
+    color: #666;
+}
+
+.activity-time {
+    color: #999;
+    font-size: 12px;
+    margin-right: 10px;
+}
+
+.activity-user {
+    color: #1a73e8;
+    font-weight: bold;
+    margin-right: 5px;
+}

@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard - Real-Time Task Sync</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    display: flex;
+    height: 100vh;
+    margin: 0;
+    overflow: hidden;   /* 🔥 stops full page scroll */
+}
+
+/* Sidebar */
+.sidebar {
+    width: 220px;
+    background: #667eea;
+    color: white;
+    padding: 20px;
+}
+
+.sidebar h2 {
+    margin-bottom: 20px;
+}
+
+.sidebar ul {
+    list-style: none;
+}
+
+.sidebar ul li {
+    padding: 10px;
+    cursor: pointer;
+}
+
+.sidebar ul li:hover {
+    background: #5a67d8;
+    border-radius: 5px;
+}
+
+/* Main */
+.main {
+    flex: 1;
+    background: #f5f6fa;
+    padding: 20px;
+}
+
+/* Header */
+.header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+/* Task box */
+.task-box {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+}
+
+.task-box input {
+    width: 70%;
+    padding: 10px;
+    margin-right: 10px;
+}
+
+.task-box button {
+    padding: 10px;
+    background: #667eea;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+/* Task list */
+.task-list {
+    margin-top: 20px;
+}
+
+.task {
+    background: #eef1ff;
+    /* background-image: 'logo.png'; */
+    padding: 10px;
+    margin-bottom: 10px;
+    border-radius: 5px;
+    display: flex;
+    justify-content: space-between;
+}
+
+.task button {
+    background: red;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+.main-content {
+  position: relative;
+  min-height: 100vh;
+  overflow-y: auto;
+}
+
+/* 🔥 Logo layer (fixed, centered, does NOT move) */
+.main-content::after {
+  content: "";
+  position: fixed;  
+  top: 65%;
+  left: 60%;        
+  transform: translate(-50%, -50%);
+
+  width: 350px;
+  height: 350px;
+
+  background-image: url("logo.png");
+  background-repeat: no-repeat;
+  background-size: contain;
+  background-position: center;
+
+  opacity: 0.15;   /* watermark effect */
+
+  z-index: 0;
+}
+
+/* Content stays above */
+.main-content > * {
+  position: relative;
+  z-index: 1;
+}
+</style>
+
+</head>
+
+<body>
+
+<!-- Sidebar -->
+<div class="sidebar">
+    <h2>Task Sync</h2>
+    <ul>
+        <li onclick="goToIndex()" >Dashboard</li>
+        <li >My Tasks</li>
+        <li>Settings</li>
+        <li onclick="logout()">Logout</li>
+    </ul>
+</div>
+
+<!-- Main Content -->
+<div class="main">
+
+    <div class="header">
+        <h2>Dashboard</h2>
+        <p>Welcome Durga Prasad 👋</p>
+    </div>
+
+    <!-- Add Task -->
+    <div class="task-box">
+        <input type="text" id="taskInput" placeholder="Enter new task...">
+        <button onclick="addTask()">Add</button>
+
+        <div class="task-list" id="taskList"></div>
+    </div>
+    <div class="main-content">
+  <!-- <img src="logo.png" alt="Logo" class="dashboard-logo"> -->
+</div>
+
+</div>
+
+<script>
+let tasks = [];
+
+function addTask() {
+    let input = document.getElementById("taskInput");
+    let value = input.value;
+
+    if (value === "") {
+        alert("Enter a task!");
+        return;
+    }
+
+    tasks.push(value);
+    input.value = "";
+    renderTasks();
+}
+
+function renderTasks() {
+    let list = document.getElementById("taskList");
+    list.innerHTML = "";
+
+    tasks.forEach((task, index) => {
+        list.innerHTML += `
+            <div class="task">
+                ${task}
+                <button onclick="deleteTask(${index})">X</button>
+            </div>
+        `;
+    });
+}
+
+function deleteTask(index) {
+    tasks.splice(index, 1);
+    renderTasks();
+}
+
+function logout() {
+    alert("Logged out!");
+    window.location.href = "index.html";
+}
+
+function goToIndex() {
+    window.location.href = "Realindex.html";
+}
+</script>
+
+</body>
+</html>
