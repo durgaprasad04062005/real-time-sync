@@ -2,3 +2,5 @@
 view-tasks.js
 setup-user.js
 .env
+
+node_modules/
