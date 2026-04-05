@@ -1,0 +1,11 @@
+# Netlify deployment configuration
+# No build step needed — this is a pure static site using Firebase client SDK
+
+[build]
+  publish = "."
+
+# Redirect all routes to index.html (handles direct URL access)
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

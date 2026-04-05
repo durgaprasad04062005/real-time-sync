@@ -1,22 +1,18 @@
-import { initializeApp } from "firebase/app";
-import { getAnalytics } from "firebase/analytics";
+// Firebase configuration — taskflow-sync project
+import { initializeApp }  from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAuth }        from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getDatabase }    from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 
 const firebaseConfig = {
-  apiKey: "AIzaSyCaYbwTKOFwaM07HDy9qU5gz4BDM54n0vA",
-  authDomain: "real-time-event-synchro.firebaseapp.com",
-  projectId: "real-time-event-synchro",
-  appId: "1:94204521414:web:163523dc0029beb65460c7"
+  apiKey:            "AIzaSyBXjUziCDlMVDpHo58hE8djq7aekIIcXfw",
+  authDomain:        "taskflow-sync-1c523.firebaseapp.com",
+  databaseURL:       "https://taskflow-sync-1c523-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId:         "taskflow-sync-1c523",
+  storageBucket:     "taskflow-sync-1c523.firebasestorage.app",
+  messagingSenderId: "551540368493",
+  appId:             "1:551540368493:web:2b6d63c4d74bc0e7804b64"
 };
 
 const app = initializeApp(firebaseConfig);
 export const auth = getAuth(app);
-
-// const firebaseConfig = {
-//   apiKey: "AIzaSyCaYbwTKOFwaM07HDy9qU5gz4BDM54n0vA",
-//   authDomain: "real-time-event-synchro.firebaseapp.com",
-//   projectId: "real-time-event-synchro",
-//   storageBucket: "real-time-event-synchro.firebasestorage.app",
-//   messagingSenderId: "94204521414",
-//   appId: "1:94204521414:web:163523dc0029beb65460c7",
-//   measurementId: "G-8XY9GRKGEK"
-// };
+export const db   = getDatabase(app);

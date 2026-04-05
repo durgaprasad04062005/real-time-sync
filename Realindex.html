@@ -3,44 +3,97 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Real-Time Task Sync</title>
+    <title>TaskFlow — Live Sync</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div class="container">
-        <h1>📋 Real-Time Task Sync</h1>
-        
-        <!-- User Info -->
-        <div class="user-section">
-            <input type="text" id="userName" placeholder="Your name" value="Anonymous">
-            <span class="connection-status" id="connectionStatus">🔴 Disconnected</span>
-        </div>
 
-        <!-- Add Task Form -->
-        <div class="add-task">
-            <h2>Add New Task</h2>
-            <form id="taskForm">
-                <input type="text" id="taskTitle" placeholder="Task title" required>
-                <textarea id="taskDesc" placeholder="Description" rows="2"></textarea>
-                <button type="submit">Add Task</button>
-            </form>
-        </div>
-
-        <!-- Tasks List -->
-        <div class="tasks-section">
-            <h2>Tasks</h2>
-            <div id="tasksList" class="tasks-list">
-                <!-- Tasks will appear here -->
+    <!-- Top Nav -->
+    <nav class="topnav">
+        <div class="topnav-brand">
+            <div class="brand-icon">
+                <img src="logo.png" alt="Logo" onerror="this.style.display='none';this.parentElement.textContent='⚡'">
             </div>
+            <span>TaskFlow</span>
+            <span class="nav-divider">|</span>
+            <span class="nav-subtitle">Live Sync</span>
         </div>
+        <div class="topnav-right">
+            <div class="conn-pill disconnected" id="connectionStatus">
+                <span class="conn-dot"></span>
+                <span class="conn-text">Disconnected</span>
+            </div>
+            <a href="dashboard.html" class="nav-back-btn">← Dashboard</a>
+        </div>
+    </nav>
 
-        <!-- Activity Log -->
-        <div class="activity-log">
-            <h3>Live Activity</h3>
-            <div id="activityList"></div>
+    <!-- Hero Banner -->
+    <div class="hero">
+        <div class="hero-inner">
+            <div class="hero-left">
+                <div class="hero-badge">⚡ Real-Time</div>
+                <h1 class="hero-title">Live Task Sync</h1>
+                <p class="hero-desc">Changes broadcast instantly to every connected user. No refresh needed.</p>
+                <div class="hero-stats">
+                    <div class="hstat"><span id="heroTotal">0</span><label>Total</label></div>
+                    <div class="hstat-div"></div>
+                    <div class="hstat"><span id="heroPending">0</span><label>Pending</label></div>
+                    <div class="hstat-div"></div>
+                    <div class="hstat"><span id="heroDone">0</span><label>Done</label></div>
+                </div>
+            </div>
+            <div class="hero-right">
+                <div class="user-pill">
+                    <div class="user-pill-avatar" id="userAvatarHero">A</div>
+                    <input type="text" id="userName" placeholder="Your name" value="Anonymous" autocomplete="off">
+                </div>
+            </div>
         </div>
     </div>
 
-    <script src="script.js"></script>
+    <!-- Main Content -->
+    <div class="ls-container">
+        <div class="ls-grid">
+
+            <!-- Left column: Add + Tasks -->
+            <div class="ls-left">
+
+                <!-- Add Task Card -->
+                <div class="ls-card">
+                    <div class="ls-card-header">
+                        <div class="ls-card-title">
+                            <span class="title-icon add-icon">+</span>
+                            Handing Over To
+                        </div>
+                    </div>
+                    <div class="ls-card-body">
+                        <form id="taskForm">
+                            <div class="form-field">
+                                <input type="text" id="taskTitle" placeholder="What needs to be done?" required autocomplete="off">
+                            </div>
+                            <div class="form-field">
+                                <textarea id="taskDesc" placeholder="Add a description (optional)" rows="2"></textarea>
+                            </div>
+                            <div class="form-field">
+                                <input type="email" id="assignTo" placeholder="Raised by (email address)" required autocomplete="off">
+                            </div>
+                            <button type="submit" class="submit-task-btn">
+                                <span>Submit</span>
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                            </button>
+                        </form>
+                        <div id="assignConfirm" style="display:none;margin-top:14px;padding:12px 16px;background:rgba(34,197,94,0.1);border:1px solid rgba(34,197,94,0.25);border-radius:10px;font-size:13px;color:#4ade80;"></div>
+                    </div>
+                </div>
+
+
+
+            </div>
+
+            <!-- Right column intentionally removed -->
+        </div>
+    </div>
+
+    <script type="module" src="script.js"></script>
 </body>
 </html>

@@ -3,126 +3,261 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Real-Time Task Sync - Sign Up</title>
-
+    <title>TaskFlow — Create Account</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: Arial, sans-serif;
-        }
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
         body {
-            height: 100vh;
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
             display: flex;
+            background: #0f172a;
+        }
+
+        .brand-panel {
+            flex: 1;
+            background: linear-gradient(145deg, #064e3b 0%, #065f46 50%, #047857 100%);
+            display: flex;
+            flex-direction: column;
             justify-content: center;
+            align-items: flex-start;
+            padding: 60px;
+            position: relative;
+            overflow: hidden;
+        }
+        .brand-panel::before {
+            content: '';
+            position: absolute;
+            width: 500px; height: 500px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.04);
+            top: -100px; right: -150px;
+        }
+        .brand-panel::after {
+            content: '';
+            position: absolute;
+            width: 300px; height: 300px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.06);
+            bottom: -80px; left: -80px;
+        }
+        .brand-logo {
+            display: flex;
             align-items: center;
-            background: linear-gradient(135deg, #667eea, #764ba2);
+            gap: 12px;
+            margin-bottom: 48px;
+            z-index: 1;
         }
-
-        .signup-container {
-            background: #fff;
-            padding: 30px;
+        .brand-logo .icon {
+            width: 56px; height: 56px;
             border-radius: 12px;
-            width: 340px;
-            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
-            text-align: center;
+            overflow: hidden;
+            display: flex; align-items: center; justify-content: center;
+            background: rgba(255,255,255,0.1);
+        }
+        .brand-logo .icon img {
+            width: 100%; height: 100%;
+            object-fit: contain;
+        }
+        .brand-logo span { font-size: 22px; font-weight: 700; color: white; letter-spacing: -0.5px; }
+        .brand-panel h1 {
+            font-size: 40px; font-weight: 700; color: white;
+            line-height: 1.2; margin-bottom: 20px; z-index: 1; max-width: 400px;
+        }
+        .brand-panel p {
+            font-size: 15px; color: rgba(255,255,255,0.7);
+            line-height: 1.7; max-width: 360px; z-index: 1;
+        }
+        .steps {
+            margin-top: 48px; display: flex; flex-direction: column; gap: 20px; z-index: 1;
+        }
+        .step {
+            display: flex; align-items: flex-start; gap: 14px;
+        }
+        .step-num {
+            width: 28px; height: 28px; border-radius: 50%;
+            background: rgba(255,255,255,0.15);
+            color: white; font-size: 13px; font-weight: 600;
+            display: flex; align-items: center; justify-content: center;
+            flex-shrink: 0;
+        }
+        .step-text { color: rgba(255,255,255,0.8); font-size: 14px; line-height: 1.5; }
+        .step-text strong { color: white; display: block; margin-bottom: 2px; }
+
+        .form-panel {
+            width: 500px;
+            background: #ffffff;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 60px 50px;
+            overflow-y: auto;
+        }
+        .form-header { margin-bottom: 32px; }
+        .form-header h2 { font-size: 28px; font-weight: 700; color: #0f172a; margin-bottom: 8px; }
+        .form-header p { font-size: 14px; color: #64748b; }
+
+        .input-group { margin-bottom: 18px; }
+        .input-group label {
+            display: block; font-size: 13px; font-weight: 500;
+            color: #374151; margin-bottom: 6px;
+        }
+        .input-group input {
+            width: 100%; padding: 12px 16px;
+            border: 1.5px solid #e2e8f0; border-radius: 10px;
+            font-size: 14px; font-family: 'Inter', sans-serif;
+            color: #0f172a; background: #f8fafc; outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+        .input-group input:focus {
+            border-color: #059669; background: #fff;
+            box-shadow: 0 0 0 3px rgba(5,150,105,0.1);
         }
 
-        .signup-container h2 {
-            margin-bottom: 10px;
-        }
+        .input-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
 
-        .signup-container p {
-            color: #666;
-            margin-bottom: 20px;
+        .submit-btn {
+            width: 100%; padding: 13px;
+            background: #047857; color: white; border: none;
+            border-radius: 10px; font-size: 15px; font-weight: 600;
+            font-family: 'Inter', sans-serif; cursor: pointer;
+            transition: background 0.2s, transform 0.1s; margin-top: 8px;
         }
+        .submit-btn:hover { background: #065f46; }
+        .submit-btn:active { transform: scale(0.99); }
+        .submit-btn:disabled { background: #94a3b8; cursor: not-allowed; }
 
-        .input-box {
-            width: 100%;
-            margin: 10px 0;
-        }
+        .error-msg { color: #dc2626; font-size: 13px; margin-top: 12px; min-height: 18px; }
+        .form-footer { margin-top: 24px; text-align: center; font-size: 14px; color: #64748b; }
+        .form-footer a { color: #047857; font-weight: 600; text-decoration: none; }
+        .form-footer a:hover { text-decoration: underline; }
 
-        .input-box input {
-            width: 100%;
-            padding: 10px;
-            border-radius: 6px;
-            border: 1px solid #ccc;
-            outline: none;
-        }
+        .terms { font-size: 12px; color: #94a3b8; text-align: center; margin-top: 16px; line-height: 1.5; }
 
-        .input-box input:focus {
-            border-color: #667eea;
-        }
-
-        .signup-btn {
-            width: 100%;
-            padding: 10px;
-            margin-top: 15px;
-            border: none;
-            border-radius: 6px;
-            background: #667eea;
-            color: #fff;
-            font-weight: bold;
-            cursor: pointer;
-        }
-
-        .signup-btn:hover {
-            background: #5a67d8;
-        }
-
-        .footer {
-            margin-top: 15px;
-            font-size: 14px;
-        }
-
-        .footer a {
-            color: #667eea;
-            text-decoration: none;
-            font-weight: bold;
-        }
-
-        .footer a:hover {
-            text-decoration: underline;
+        @media (max-width: 768px) {
+            .brand-panel { display: none; }
+            .form-panel { width: 100%; padding: 40px 24px; }
+            .input-row { grid-template-columns: 1fr; }
         }
     </style>
 </head>
 <body>
 
-    <div class="signup-container">
-        <h2>Create Account</h2>
-        <p>Join Real-Time Task Sync</p>
-
-        <form>
-            <div class="input-box">
-                <input type="text" placeholder="Full Name" required>
+    <div class="brand-panel">
+        <div class="brand-logo">
+            <div class="icon"><img src="logo.png" alt="TaskFlow Logo"></div>
+            <span>Vel Tech Rangarajan Dr.Sagunthala R&D Institute of Science and Technology</span>
+        </div>
+        <h1>Join your institution's workspace</h1>
+        <p>Create your account in seconds and start collaborating with your team on real-time task management.</p>
+        <div class="steps">
+            <div class="step">
+                <div class="step-num">1</div>
+                <div class="step-text"><strong>Create your account</strong>Fill in your details below to get started</div>
             </div>
-
-            <div class="input-box">
-                <input type="email" placeholder="Email Address" required>
+            <div class="step">
+                <div class="step-num">2</div>
+                <div class="step-text"><strong>Access your dashboard</strong>View and manage all tasks in one place</div>
             </div>
-
-            <div class="input-box">
-                <input type="password" placeholder="Password" required>
+            <div class="step">
+                <div class="step-num">3</div>
+                <div class="step-text"><strong>Collaborate in real time</strong>Updates sync instantly across your team</div>
             </div>
-
-            <div class="input-box">
-                <input type="password" placeholder="Confirm Password" required>
-            </div>
-            <!-- <button onclick="handleSignup()" class="signup-btn" a href="SignupSuccessPage.html" onclick="goToSignupSuccessPage()">Sign Up</a></button> -->
-            <button class="signup-btn" a href="SignupSuccessPage.html" onclick="goToSignupSuccessPage()">Sign Up</a></button>
-        </form>
-
-        <div class="footer">
-            Already have an account? <a href="login.html">Login</a>
         </div>
     </div>
-    <script>
-function goToSignupSuccessPage() {
-    window.location.href = "SignupSuccessPage.html";
-}
-</script>
 
+    <div class="form-panel">
+        <div class="form-header">
+            <h2>Create your account</h2>
+            <p>Fill in the details below to get started with TaskFlow</p>
+        </div>
+
+        <form id="signupForm">
+            <div class="input-group">
+                <label for="fullName">Full name</label>
+                <input type="text" id="fullName" placeholder="Dr. / Prof. / Your full name" required>
+            </div>
+            <div class="input-group">
+                <label for="email">Institutional email</label>
+                <input type="email" id="email" placeholder="you@institution.edu" required>
+            </div>
+            <div class="input-row">
+                <div class="input-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" placeholder="Min. 6 characters" required minlength="6">
+                </div>
+                <div class="input-group">
+                    <label for="confirmPassword">Confirm password</label>
+                    <input type="password" id="confirmPassword" placeholder="Repeat password" required>
+                </div>
+            </div>
+            <button type="submit" class="submit-btn" id="signupBtn">Create Account</button>
+        </form>
+
+        <div class="error-msg" id="errorMsg"></div>
+
+        <div class="form-footer">
+            Already have an account? <a href="index.html">Sign in here</a>
+        </div>
+        <p class="terms">By creating an account you agree to our Terms of Service and Privacy Policy.</p>
+    </div>
+
+    <script type="module">
+        import { auth, db } from "./firebase.js";
+        import { createUserWithEmailAndPassword, updateProfile, signOut }
+            from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+        import { ref, set }
+            from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+        document.getElementById("signupForm").addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const fullName = document.getElementById("fullName").value.trim();
+            const email    = document.getElementById("email").value.trim();
+            const password = document.getElementById("password").value;
+            const confirmPassword = document.getElementById("confirmPassword").value;
+            const btn      = document.getElementById("signupBtn");
+            const errorMsg = document.getElementById("errorMsg");
+
+            errorMsg.textContent = "";
+            if (password !== confirmPassword) {
+                errorMsg.textContent = "Passwords do not match.";
+                return;
+            }
+
+            btn.disabled = true;
+            btn.textContent = "Creating account...";
+
+            try {
+                const userCredential = await createUserWithEmailAndPassword(auth, email, password);
+                const user = userCredential.user;
+                await updateProfile(user, { displayName: fullName });
+
+                // Save profile to Realtime Database (fire and forget)
+                set(ref(db, "users/" + user.uid), {
+                    uid: user.uid, fullName, email,
+                    createdAt: Date.now()
+                }).catch(err => console.error("Profile save error:", err));
+
+                // Sign out — user must login manually
+                await signOut(auth);
+                window.location.href = "index.html";
+            } catch (error) {
+                console.error("Signup error:", error);
+                errorMsg.textContent = getFriendlyError(error.code);
+                btn.disabled = false;
+                btn.textContent = "Create Account";
+            }
+        });
+
+        function getFriendlyError(code) {
+            switch (code) {
+                case "auth/email-already-in-use": return "An account with this email already exists.";
+                case "auth/invalid-email":        return "Invalid email address.";
+                case "auth/weak-password":        return "Password must be at least 6 characters.";
+                default: return "Signup failed. Please try again.";
+            }
+        }
+    </script>
 </body>
 </html>
